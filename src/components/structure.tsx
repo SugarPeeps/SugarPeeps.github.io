@@ -1,44 +1,41 @@
 import React from "react";
 import {
-  ContactAddress,
-  ContactAddress2,
-  ContactCity,
-  ContactEmail,
-  ContactPhone,
+	type Address,
+	ContactEmail,
+	ContactPhone,
 } from "../constants";
 import Link from "next/link";
 
-type LinkProps = {
-  children: React.ReactNode;
-  url: string;
-  newWindow?: boolean;
-  noColor?: boolean;
+interface AddressProps extends React.ComponentProps<"address"> {
+	address: Address,
 };
 
-export function Address(props: React.ComponentProps<"address">): JSX.Element {
-  const url = `https://google.com/maps/?q=${ContactAddress}, ${ContactCity}`;
-  const { className, ...otherProps } = props;
+export function Address(props: AddressProps): JSX.Element {
+	const address: Address = props.address;
+	const url = `https://google.com/maps/?q=${address.street1}, ${address.city}`;
+	const { className, ...otherProps } = props;
 
-  return (
-    <address className={`${className} not-italic`} {...otherProps}>
-      <a href={url} target="_blank">
-        <div className="font-bold">{ContactAddress}</div>
-        <div>{ContactAddress2}</div>
-        <div>{ContactCity}</div>
-      </a>
-    </address>
-  );
+	return (
+		<address className={`${className} not-italic`} {...otherProps}>
+			<a href={url} target="_blank">
+				<div className="font-bold">{address.street1}</div>
+				{address.street2 &&
+					<div>{address.street2}</div>}
+				<div>{address.city}</div>
+			</a>
+		</address>
+	);
 }
 
 export function Email({
-  children,
+	children,
 }: {
-  children?: React.ReactNode;
+	children?: React.ReactNode;
 }): JSX.Element {
-  const content = children || ContactEmail;
-  return <Link href={`mailto:${ContactEmail}`}>{content}</Link>;
+	const content = children || ContactEmail;
+	return <Link href={`mailto:${ContactEmail}`}>{content}</Link>;
 }
 
 export function Phone() {
-  return <a href={`tel:${ContactPhone}`}>{ContactPhone}</a>;
+	return <a href={`tel:${ContactPhone}`}>{ContactPhone}</a>;
 }
