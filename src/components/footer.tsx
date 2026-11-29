@@ -32,7 +32,7 @@ export default function Footer() {
 					</ul>
 				</div>
 				<div className="mt-14">
-					<MapWidget />
+					<MapWidget url={BallardAddress.mapWidgetUrl} />
 				</div>
 			</div>
 			<div className="px-10 py-10 border-t-2 border-red">
